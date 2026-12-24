@@ -1,0 +1,110 @@
+{
+  "name": "claude-mem",
+  "displayName": "Claude-Mem",
+  "description": "Persistent cross-session AI memory for VS Code: auto-registers the Claude-Mem MCP server, monitors local worker health, and provides workspace-scoped recall and save commands.",
+  "version": "1.0.0",
+  "publisher": "ajsai47",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/thedotmack/claude-mem",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ajsai47/vscode-claude-mem.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ajsai47/vscode-claude-mem/issues"
+  },
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "claude-mem",
+    "memory",
+    "ai",
+    "copilot"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "claude-mem.mcp",
+        "label": "Claude-Mem"
+      }
+    ],
+    "commands": [
+      {
+        "command": "claude-mem.searchMemory",
+        "title": "Search Project Memory",
+        "category": "Claude-Mem"
+      },
+      {
+        "command": "claude-mem.saveSelection",
+        "title": "Save Selection to Memory",
+        "category": "Claude-Mem"
+      },
+      {
+        "command": "claude-mem.checkHealth",
+        "title": "Check Worker Health",
+        "category": "Claude-Mem"
+      }
+    ],
+    "configuration": {
+      "title": "Claude-Mem",
+      "properties": {
+        "claude-mem.workerUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:37777",
+          "description": "Local Claude-Mem HTTP worker base URL."
+        },
+        "claude-mem.localApiToken": {
+          "type": "string",
+          "default": "",
+          "description": "Optional token sent via X-Claude-Mem-Token and Authorization Bearer headers."
+        },
+        "claude-mem.projectName": {
+          "type": "string",
+          "default": "",
+          "description": "Optional project name override. Defaults to the active VS Code workspace name."
+        },
+        "claude-mem.enableLocalStdioMcp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-register the local stdio MCP server (npx -y claude-mem@17.18.1 mcp)."
+        },
+        "claude-mem.enableHostedHttpMcp": {
+          "type": "boolean",
+          "default": false,
+          "description": "Opt-in to register the hosted Streamable-HTTP MCP endpoint (https://cmem.ai/api/mcp, OAuth 2.1 PKCE + DCR)."
+        },
+        "claude-mem.searchLimit": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum index observations returned per search."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "typecheck": "tsc --noEmit -p ./",
+    "test": "bun test test/",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.101.0",
+    "@vscode/vsce": "^3.6.0",
+    "typescript": "^5.7.2"
+  }
+}

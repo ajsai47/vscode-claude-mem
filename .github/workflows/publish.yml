@@ -1,0 +1,49 @@
+name: Publish VS Code Extension
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck, compile, and test
+        run: npm run typecheck && npm run compile && npm test
+
+      - name: Package VSIX
+        run: npx vsce package --no-dependencies -o claude-mem.vsix
+
+      - name: Publish to Visual Studio Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -n "${VSCE_PAT:-}" ]; then
+            npx vsce publish --packagePath claude-mem.vsix -p "$VSCE_PAT"
+          else
+            echo "VSCE_PAT secret not configured; skipping Visual Studio Marketplace publish."
+          fi
+
+      - name: Publish to Open VSX Registry
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -n "${OVSX_PAT:-}" ]; then
+            npx ovsx publish claude-mem.vsix -p "$OVSX_PAT"
+          else
+            echo "OVSX_PAT secret not configured; skipping Open VSX publish."
+          fi
