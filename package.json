@@ -1,6 +1,7 @@
 {
   "name": "claude-mem",
   "displayName": "Claude-Mem",
+  "icon": "assets/icon.png",
   "description": "Persistent cross-session AI memory for VS Code: auto-registers the Claude-Mem MCP server, monitors local worker health, and provides workspace-scoped recall and save commands.",
   "version": "1.0.0",
   "publisher": "ajsai47",

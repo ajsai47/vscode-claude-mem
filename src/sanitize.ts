@@ -63,6 +63,7 @@ export function buildWorkerHeaders(
 ): Record<string, string> {
   const headers: Record<string, string> = {
     Accept: "application/json",
+    "User-Agent": "claude-mem-vscode/1.0.0",
   };
   if (includeJsonContentType) {
     headers["Content-Type"] = "application/json";
